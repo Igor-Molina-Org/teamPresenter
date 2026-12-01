@@ -1,14 +1,28 @@
-import { Avatar, Card, Text } from "@mantine/core";
-import { SpecialtyBadge } from "src/components/SpecialtyBadge";
+import { ActionIcon, Avatar, Card, Collapse, Text } from "@mantine/core";
+import { IconChevronDown } from "@tabler/icons-react";
+import { useState } from "react";
+import { CustomBadge } from "src/components/CustomBadge";
 import styles from "./WorkerCard.module.scss";
 
 type WorkerCardProps = {
   name: string;
   role: string;
   imageUrl: string;
+  project: string;
+  specialty: string;
+  knowledgeIn: string[];
 };
 
-export function WorkerCard({ name, role, imageUrl }: WorkerCardProps) {
+export function WorkerCard({
+  name,
+  role,
+  imageUrl,
+  project,
+  specialty,
+  knowledgeIn,
+}: WorkerCardProps) {
+  const [moreInfoOpened, setMoreInfoOpened] = useState(false);
+
   return (
     <Card className={styles.card} withBorder>
       <div className={styles.avatarFrame}>
@@ -28,19 +42,37 @@ export function WorkerCard({ name, role, imageUrl }: WorkerCardProps) {
       <div className={styles.metaGrid}>
         <Text className={styles.label}>Exp. GuideWire</Text>
         <Text className={styles.value}>5 anos e 5 meses</Text>
+        <Text className={styles.label}>Projeto</Text>
+        <CustomBadge variant={project} />
         <Text className={styles.label}>Especialidade</Text>
-        <SpecialtyBadge variant="JT" />
+        <CustomBadge variant={specialty} />
       </div>
-      <Text size="sm" c="dimmed">
-        Com conhecimentos em
-      </Text>
-      <div className={styles.knowledgeIn}>
-        <SpecialtyBadge variant="PC" />
-        <SpecialtyBadge variant="BC" />
-        <SpecialtyBadge variant="CC" />
-        <SpecialtyBadge variant="CM" />
-        <SpecialtyBadge variant="IN" />
-      </div>
+
+      <ActionIcon
+        variant="transparent"
+        onClick={() => setMoreInfoOpened(!moreInfoOpened)}
+      >
+        <IconChevronDown
+          className={`${styles.chevron} ${
+            moreInfoOpened ? styles.chevronOpen : ""
+          }`}
+        />
+      </ActionIcon>
+
+      <Collapse expanded={moreInfoOpened} transitionDuration={250}>
+        <div>
+          {knowledgeIn.length > 0 && (
+            <Text ta="center" mb="xs" size="sm" c="dimmed">
+              Com conhecimentos em
+            </Text>
+          )}
+          <div className={styles.knowledgeIn}>
+            {knowledgeIn.map((knowledge, index: number) => (
+              <CustomBadge key={index} variant={knowledge} />
+            ))}
+          </div>
+        </div>
+      </Collapse>
     </Card>
   );
 }

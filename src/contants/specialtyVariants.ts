@@ -1,4 +1,6 @@
-export const SPECIALTIES = {
+import type { BadgeType } from "src/types/badge";
+
+export const SPECIALTIES: Record<string, BadgeType> = {
   PC: { primaryColor: "#657DB6", name: "Policy Center" },
   BC: { primaryColor: "#F8871E", name: "Billing Center" },
   CC: { primaryColor: "#1AB34C", name: "Claim Center" },

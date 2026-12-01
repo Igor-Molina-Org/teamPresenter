@@ -13,21 +13,17 @@ export function TeamPresentation({ title }: TeamPresentationProps) {
         name="John Doe"
         role="mid level developer"
         imageUrl="/path/to/image.jpg"
+        project="BARE"
+        specialty="PC"
+        knowledgeIn={["BC", "CC", "CM"]}
       />
       <WorkerCard
         name="John Doe"
         role="Software Engineer"
         imageUrl="/path/to/image.jpg"
-      />
-      <WorkerCard
-        name="John Doe"
-        role="Software Engineer"
-        imageUrl="/path/to/image.jpg"
-      />
-      <WorkerCard
-        name="John Doe"
-        role="Software Engineer"
-        imageUrl="/path/to/image.jpg"
+        project="SUHAI"
+        specialty="PC"
+        knowledgeIn={["BC", "CC"]}
       />
     </div>
   );
