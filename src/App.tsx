@@ -1,8 +1,7 @@
-import "./App.css";
-import { Home } from "./pages/Home";
+import { TeamPresentation } from "./pages/TeamPresentation/TeamPresentation";
 
 function App() {
-  return <Home title="Team Viewer" />;
+  return <TeamPresentation title="Team Viewer" />;
 }
 
 export default App;
