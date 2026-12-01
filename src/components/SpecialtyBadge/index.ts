@@ -1,0 +1,1 @@
+export { SpecialtyBadge } from "./SpecialtyBadge";

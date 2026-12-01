@@ -1,0 +1,49 @@
+.card {
+  width: 300px;
+  min-width: 300px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.avatarFrame {
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fd5108, #ffb600);
+}
+
+.specialtyGroup {
+  align-items: baseline;
+}
+
+.knowledgeIn {
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  :last-child:nth-child(odd) {
+    margin-inline: auto;
+  }
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  align-items: center;
+  width: 100%;
+}
+
+.label {
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.value {
+  text-align: center;
+  font-weight: 600;
+}
