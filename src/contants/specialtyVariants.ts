@@ -7,4 +7,5 @@ export const SPECIALTIES: Record<string, BadgeType> = {
   CM: { primaryColor: "#32CACA", name: "Contact Manager" },
   JT: { primaryColor: "#AE3EC9", name: "Jutro" },
   IN: { primaryColor: "#A61E4D", name: "Integrações" },
+  TM: { primaryColor: "#087E8B", name: "PM / PO" },
 };

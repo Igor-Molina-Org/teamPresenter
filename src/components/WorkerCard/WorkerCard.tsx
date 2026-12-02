@@ -2,16 +2,9 @@ import { ActionIcon, Avatar, Card, Collapse, Text } from "@mantine/core";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useState } from "react";
 import { CustomBadge } from "src/components/CustomBadge";
+import type { Worker } from "src/types/worker";
+import { getExperienceTime } from "src/utils/date";
 import styles from "./WorkerCard.module.scss";
-
-type WorkerCardProps = {
-  name: string;
-  role: string;
-  imageUrl: string;
-  project: string;
-  specialty: string;
-  knowledgeIn: string[];
-};
 
 export function WorkerCard({
   name,
@@ -20,7 +13,8 @@ export function WorkerCard({
   project,
   specialty,
   knowledgeIn,
-}: WorkerCardProps) {
+  experienceTime,
+}: Worker) {
   const [moreInfoOpened, setMoreInfoOpened] = useState(false);
 
   return (
@@ -40,10 +34,14 @@ export function WorkerCard({
       </div>
 
       <div className={styles.metaGrid}>
-        <Text className={styles.label}>Exp. GuideWire</Text>
-        <Text className={styles.value}>5 anos e 5 meses</Text>
+        <Text className={styles.label}>Exp. Guidewire</Text>
+        <Text className={styles.value}>
+          {getExperienceTime(experienceTime)}
+        </Text>
+
         <Text className={styles.label}>Projeto</Text>
         <CustomBadge variant={project} />
+
         <Text className={styles.label}>Especialidade</Text>
         <CustomBadge variant={specialty} />
       </div>
